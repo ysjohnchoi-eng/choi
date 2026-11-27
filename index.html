@@ -1,0 +1,367 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Choi's 기업 영어 교육</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 상단 바 → 노란 히어로 카드 → 프로그램 카드 → 진행 단계 → 운영 조건 → 강사 → 문의 */
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --fg: #111111;
+  --muted: #5d6169;
+  --line: #e7e8ec;
+  --yellow: #ffc93c;
+  --yellow-soft: #fff4d1;
+  --red: #d7261e;
+  --shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
+h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(32px, 6vw, 56px); letter-spacing: -0.02em; }
+h2 { font-size: clamp(24px, 3.6vw, 34px); letter-spacing: -0.01em; }
+h3 { font-size: 19px; }
+p { margin: 0; }
+a { color: inherit; }
+.eyebrow { font-size: 14px; font-weight: 700; color: var(--red); }
+.muted { color: var(--muted); }
+section { padding-block: 56px; }
+.section-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+
+/* 상단 바 */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.mark {
+  position: relative; width: 46px; height: 34px; background: var(--yellow);
+  border-radius: 14px; display: grid; place-items: center; flex-shrink: 0;
+}
+.mark::after {
+  content: ""; position: absolute; left: 12px; bottom: -10px; width: 0; height: 0;
+  border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--yellow);
+}
+.wordmark { font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 700; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-links a {
+  text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px;
+}
+.nav-links a:hover { background: var(--card); }
+
+/* 히어로 */
+.hero {
+  background: var(--yellow); border-radius: 32px; padding: clamp(32px, 6vw, 64px);
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
+  margin-top: 16px;
+}
+.hero-copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.hero-copy .lead { font-size: 18px; color: #2a2a2a; max-width: 34em; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btn {
+  display: inline-block; padding: 14px 24px; border-radius: 999px; font: inherit; font-weight: 700;
+  text-decoration: none; background: var(--fg); color: #ffffff; border: 0; cursor: pointer;
+}
+.btn.light { background: #ffffff; color: var(--fg); }
+.btn:focus-visible, .nav-links a:focus-visible, .copy-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.hero-card {
+  background: #ffffff; border-radius: 24px; padding: 28px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 16px; min-width: 0;
+}
+.hero-card .big { font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 700; line-height: 1.25; }
+.hero-card .small { font-size: 14px; color: var(--muted); }
+.bubble { width: 60px; height: 50px; }
+
+/* 카드 공통 */
+.card {
+  background: var(--card); border-radius: 24px; padding: 26px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.card .tag {
+  align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--fg);
+  background: var(--yellow-soft); padding: 4px 10px; border-radius: 999px;
+}
+.card p { color: var(--muted); font-size: 15px; }
+.card ul { margin: 6px 0 0; padding-left: 18px; color: #2a2a2a; font-size: 15px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+/* 진행 단계 */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.step { background: var(--card); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.step .no {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--yellow);
+  display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 15px;
+}
+.step p { color: var(--muted); font-size: 15px; }
+
+/* 운영 조건 */
+.table-wrap { overflow-x: auto; background: var(--card); border-radius: 24px; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+th, td { text-align: left; padding: 18px 24px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+th { width: 28%; font-weight: 700; color: var(--fg); }
+td { color: #2a2a2a; }
+
+/* 강사 */
+.instructor { background: var(--card); border-radius: 24px; padding: 28px; box-shadow: var(--shadow); display: grid; grid-template-columns: 110px 1fr; gap: 24px; align-items: center; }
+.avatar {
+  width: 110px; height: 110px; border-radius: 50%; background: var(--yellow-soft);
+  display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-size: 38px; font-weight: 700;
+}
+.instructor-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.instructor-copy p { color: #2a2a2a; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--bg); }
+
+/* 문의 */
+.contact {
+  background: var(--fg); color: #ffffff; border-radius: 32px; padding: clamp(28px, 5vw, 48px);
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+}
+.contact p { color: #d9d9d9; }
+.contact-info { background: #1f2024; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.contact-row { display: flex; flex-direction: column; gap: 2px; }
+.contact-row .k { font-size: 13px; color: var(--yellow); font-weight: 700; }
+.contact-row .v { font-size: 16px; word-break: break-all; }
+.copy-btn {
+  align-self: flex-start; font: inherit; font-size: 14px; font-weight: 700; padding: 10px 18px;
+  border-radius: 999px; border: 0; background: var(--yellow); color: #000000; cursor: pointer;
+}
+.copy-note { font-size: 13px; color: #d9d9d9; min-height: 1.4em; }
+
+footer { padding-block: 32px; font-size: 13px; color: var(--muted); }
+
+/* 좁은 화면 */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr; }
+  .instructor { grid-template-columns: 1fr; }
+  .nav-links a { padding: 6px 10px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Choi's 홈">
+      <span class="mark" aria-hidden="true">
+        <svg width="26" height="20" viewBox="0 0 24 20" fill="none" stroke="#d7261e" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M1.5 2h10a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H5.5L2.5 13.5V11H1.5A1.5 1.5 0 0 1 0 9.5v-6A1.5 1.5 0 0 1 1.5 2z" fill="#d7261e"/>
+          <path d="M11.5 7h10a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-1v2.5l-3-2.5h-6a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 11.5 7z" fill="#ffffff"/>
+        </svg>
+      </span>
+      <span class="wordmark">Choi's</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#programs">교육 프로그램</a>
+      <a href="#process">진행 방식</a>
+      <a href="#terms">운영 조건</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section style="padding-top: 24px">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">CORPORATE ENGLISH</span>
+          <h1>회의에서도, 메일에서도<br>편하게 말할 수 있게</h1>
+          <p class="lead">회사에서 실제로 쓰는 상황을 기준으로 수업을 준비해요. 회의, 메일, 발표, 일상 대화까지 직원분들이 바로 써먹을 수 있는 표현만 골라 연습해요.</p>
+          <div class="btns">
+            <a class="btn" href="#contact">수업 문의하기</a>
+            <a class="btn light" href="#programs">수업 보기</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="수업 한눈에 보기">
+          <svg class="bubble" viewBox="0 0 24 20" fill="none" stroke="#d7261e" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1.5 2h10a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H5.5L2.5 13.5V11H1.5A1.5 1.5 0 0 1 0 9.5v-6A1.5 1.5 0 0 1 1.5 2z" fill="#d7261e"/>
+            <path d="M11.5 7h10a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-1v2.5l-3-2.5h-6a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 11.5 7z" fill="#ffffff"/>
+          </svg>
+          <p class="big">Shoot the Breeze</p>
+          <p class="small">업무 영어와 일상 대화를 함께 다루는 실무 중심 수업이에요.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="section-head">
+        <span class="eyebrow">PROGRAMS</span>
+        <h2>어떤 수업이 있나요?</h2>
+        <p class="muted">부서나 직무에 맞춰 필요한 수업만 골라 구성할 수 있어요.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <span class="tag">회의</span>
+          <h3>회의 영어</h3>
+          <p>의견을 조율하고, 회의를 이끌고, 결론을 정리하는 말을 익혀요.</p>
+          <ul>
+            <li>의견 조율할 때 쓰는 말</li>
+            <li>회의 진행과 정리</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">메일</span>
+          <h3>비즈니스 메일</h3>
+          <p>부탁, 일정 변경, 사과 메일도 부담 없이 쓸 수 있게 도와드려요.</p>
+          <ul>
+            <li>요청과 확인 메일</li>
+            <li>일정 안내 문장</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">발표</span>
+          <h3>발표와 보고</h3>
+          <p>시작 인사부터 질문 받기까지, 발표 흐름대로 연습해요.</p>
+          <ul>
+            <li>시작과 마무리 문장</li>
+            <li>질문 받을 때 답하는 법</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">일상</span>
+          <h3>일상 대화</h3>
+          <p>점심이나 쉬는 시간, 출장지에서 자연스럽게 대화하는 법을 익혀요.</p>
+          <ul>
+            <li>가볍게 말 거는 표현</li>
+            <li>자주 쓰는 숙어</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-head">
+        <span class="eyebrow">PROCESS</span>
+        <h2>수업은 이렇게 진행해요</h2>
+        <p class="muted">처음 수준을 확인하고, 끝날 때까지 함께 점검해 드려요.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="no">1</span>
+          <h3>현재 수준 확인</h3>
+          <p>지금 수준과 자주 겪는 업무 상황을 먼저 여쭤봐요.</p>
+        </div>
+        <div class="step">
+          <span class="no">2</span>
+          <h3>맞춤 커리큘럼</h3>
+          <p>부서별 업무에 맞춰 수업 내용을 짜드려요.</p>
+        </div>
+        <div class="step">
+          <span class="no">3</span>
+          <h3>실제 자료로 연습</h3>
+          <p>실제 회의 자료나 메일로 소리 내서 연습해요.</p>
+        </div>
+        <div class="step">
+          <span class="no">4</span>
+          <h3>마무리 점검</h3>
+          <p>배운 표현을 정리해 드리고, 다음 단계도 함께 이야기해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms">
+      <div class="section-head">
+        <span class="eyebrow">TERMS</span>
+        <h2>운영 조건</h2>
+        <p class="muted">아래 내용은 예시예요. 회사 상황에 맞춰 함께 정해요.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th scope="row">대상</th><td>전 직원, 또는 원하는 부서</td></tr>
+            <tr><th scope="row">수업 방식</th><td>대면 또는 온라인, 소그룹 중심</td></tr>
+            <tr><th scope="row">기간</th><td>[기간] 중 편한 일정으로 정해요</td></tr>
+            <tr><th scope="row">인원</th><td>[인원] 기준으로 나눠서 진행해요</td></tr>
+            <tr><th scope="row">수업 자료</th><td>기사나 영상을 바탕으로 맞춤 자료를 드려요</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <span class="eyebrow">INSTRUCTOR</span>
+        <h2>강사를 소개할게요</h2>
+      </div>
+      <div class="instructor">
+        <div class="avatar" aria-hidden="true">C</div>
+        <div class="instructor-copy">
+          <h3>[강사명]</h3>
+          <p>회사에서 영어를 가르치고 있어요. 어려운 문법보다 실제로 쓰는 말을 중심으로 수업해요.</p>
+          <div class="chips">
+            <span class="chip">회의 영어</span>
+            <span class="chip">비즈니스 메일</span>
+            <span class="chip">숙어와 표현</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <span class="eyebrow" style="color: var(--yellow)">CONTACT</span>
+          <h2 style="color: #ffffff; margin-top: 8px">궁금한 점이 있으면<br>편하게 물어봐 주세요</h2>
+          <p style="margin-top: 12px">부서 이름, 원하는 수업, 희망 일정을 알려 주시면 맞춰서 안내해 드릴게요.</p>
+        </div>
+        <div class="contact-info">
+          <div class="contact-row">
+            <span class="k">이메일</span>
+            <span class="v" id="email">[문의 이메일]</span>
+          </div>
+          <div class="contact-row">
+            <span class="k">연락처</span>
+            <span class="v" id="phone">[연락처]</span>
+          </div>
+          <button class="copy-btn" type="button" id="copyBtn">이메일 복사하기</button>
+          <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© Choi's English Class · 회사 영어 수업</div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("copyBtn");
+  var note = document.getElementById("copyNote");
+  var email = document.getElementById("email");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var text = email.textContent.trim();
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        note.textContent = "이메일 주소를 복사했어요.";
+      }, function () {
+        note.textContent = "복사가 안 됐어요. 주소를 직접 드래그해서 복사해 주세요.";
+      });
+    } catch (e) {
+      note.textContent = "복사가 안 됐어요. 주소를 직접 드래그해서 복사해 주세요.";
+    }
+  });
+})();
+</script>
+
+</body></html>
